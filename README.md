@@ -1,30 +1,74 @@
-🎬 ETL de Películas con PostgreSQL y Railway
-🧠 Descripción del Proyecto
+🎥 ETL Movies — Pipeline con PostgreSQL y Docker
+🌸 Proyecto desarrollado en Codespaces y desplegado con Railway
 
-Este proyecto implementa un pipeline ETL (Extract, Transform, Load) desarrollado en Python, utilizando un dataset de Kaggle (tmdb_5000_movies.csv) con información de películas.
+Este proyecto implementa un pipeline ETL (Extract, Transform, Load) utilizando Python, PostgreSQL, y Docker, para procesar el dataset de películas TMDB 5000 Movies.
+El objetivo es extraer los datos, transformarlos y cargarlos automáticamente a una base de datos en la nube.
 
-El objetivo es extraer los datos, transformarlos (limpieza y normalización) y cargarlos en una base de datos PostgreSQL alojada en Railway, totalmente automatizado dentro de un entorno Docker. 🐳
+🚀 Características principales
+
+🧩 Extracción automática del dataset tmdb_5000_movies.csv
+
+🧠 Transformación de datos: limpieza, normalización y selección de columnas clave
+
+🗄️ Carga en una base de datos PostgreSQL alojada en Railway
+
+🐳 Ejecución automatizada mediante Docker Compose
+
+🔒 Variables de entorno seguras (.env)
+
+📂 Estructura del proyecto
 etl-movies/
 │
 ├── data/
-│   └── tmdb_5000_movies.csv     # Dataset base de Kaggle
+│   └── tmdb_5000_movies.csv              # Dataset local
 │
 ├── src/
-│   ├── extract.py               # Módulo de extracción
-│   ├── transform.py             # Módulo de transformación
-│   ├── load.py                  # Módulo de carga (PostgreSQL)
-│   └── main.py                  # Pipeline principal ETL
+│   ├── extract.py                        # Módulo de extracción
+│   ├── transform.py                      # Módulo de transformación
+│   ├── load.py                           # Módulo de carga (a PostgreSQL)
+│   └── main.py                           # Script principal del pipeline
 │
-├── .env                         # Variables de entorno (Railway)
-├── Dockerfile                   # Imagen para contenedor
-├── docker-compose.yml            # Orquestación local
-├── requirements.txt              # Dependencias del proyecto
-└── README.md                     # Documentación (este archivo)
-🚀 Ejecución del Pipeline
+├── .env                                  # Variables de entorno (Railway)
+├── Dockerfile                            # Imagen Docker
+├── docker-compose.yml                    # Configuración de servicios
+├── requirements.txt                      # Dependencias del proyecto
+├── test_connection.py                    # Script para probar conexión
+└── README.md                             # Este archivo ✨
+
+⚙️ Instalación y configuración
+1️⃣ Clonar el repositorio
+git clone https://github.com/tuusuario/etl-movies.git
+cd etl-movies
+
+2️⃣ Crear el entorno virtual
+python -m venv venv
+source venv/bin/activate  # En macOS/Linux
+venv\Scripts\activate     # En Windows
+
+3️⃣ Instalar dependencias
+pip install -r requirements.txt
+
+🔑 Configurar variables de entorno (.env)
+
+Crea un archivo .env en la raíz del proyecto con tus credenciales de Railway 👇
+
+
+🧪 Probar la conexión
+
+Ejecuta:
+
+python test_connection.py
+
+
+✅ Si ves el mensaje
+Conexión exitosa a Railway Postgres!
+tu base de datos está lista 🎉
+
+🔄 Ejecutar el pipeline completo
 python src/main.py
 
 
-📤 Salida esperada:
+Verás algo como:
 
 🚀 Iniciando pipeline ETL...
 ✅ Dataset encontrado localmente. Saltando descarga.
@@ -32,39 +76,36 @@ python src/main.py
 📤 Cargando datos en la base de datos...
 🎉 Pipeline completado con éxito
 
-🧾 Consultas SQL de verificación (opcional)
-
-Puedes verificar los datos cargados en Railway con:
-
-SELECT title, popularity, vote_average
-FROM movies
-ORDER BY popularity DESC
-LIMIT 10;
-
 🐳 Ejecución con Docker
-1️⃣ Construir la imagen
-docker build -t etl-movies .
 
-2️⃣ Ejecutar el contenedor
-docker run --env-file .env etl-movies
+También puedes ejecutar todo con Docker Compose:
 
-🌸 Tecnologías utilizadas
+docker-compose up --build
 
-🐍 Python 3.12
+🧠 Qué hace cada parte del ETL
+Etapa	Archivo	Descripción
+🧩 Extract	extract.py	Verifica y carga el archivo CSV desde la carpeta data/
+🧹 Transform	transform.py	Limpia los datos, normaliza columnas y selecciona las más relevantes
+📦 Load	load.py	Carga el DataFrame transformado a la base de datos PostgreSQL
+🚀 Main	main.py	Orquesta el flujo completo del ETL
+📊 Visualización en Railway
 
-🧩 Pandas para transformación de datos
+Abre tu proyecto en Railway
 
-🗃️ PostgreSQL en Railway
+Entra a tu base de datos PostgreSQL
 
-⚙️ SQLAlchemy / psycopg2 para conexión DB
+Usa el SQL Editor para ejecutar consultas:
 
-🐳 Docker y docker-compose
+SELECT * FROM movies LIMIT 10;
 
-📊 Posibles mejoras futuras
 
-✨ Añadir dashboard de visualización (Streamlit o Power BI)
-✨ Automatizar pipeline con GitHub Actions
-✨ Integrar API REST para consultar películas
-💖 Autor
+Deberías ver los datos del dataset cargados exitosamente 🎬
 
-Desarrollado por Isabella Hernandez 
+🌸 Ramas del proyecto
+Rama	Descripción
+main	Versión estable del proyecto
+dev-etl	Desarrollo del pipeline ETL
+docs-mejoras	Documentación, README y mejoras visuales
+✨ Autor
+
+👩‍💻 Isabella Hernández
