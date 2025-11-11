@@ -37,7 +37,6 @@ etl-movies/
 
 ⚙️ Instalación y configuración
 1️⃣ Clonar el repositorio
-git clone https://github.com/tuusuario/etl-movies.git
 cd etl-movies
 
 2️⃣ Crear el entorno virtual
